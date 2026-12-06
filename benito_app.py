@@ -5,6 +5,15 @@ from urllib.parse import quote
 import time
 
 st.set_page_config(page_title="Benito AI", page_icon="🤖", layout="centered")
+st.markdown("""
+    <style>
+    #MainMenu {visibility: hidden;}
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+    .stDeployButton {display:none;}
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("Benito AI")
 
 cliente_groq = Groq(api_key=st.secrets["GROQ_API_KEY"].strip())
