@@ -10,10 +10,12 @@ st.markdown("""
     #MainMenu {visibility: hidden;}
     header {visibility: hidden;}
     footer {visibility: hidden;}
-    .stDeployButton {display:none;}
+    .stDeployButton {display: none;}
+    div[class*="viewerBadge"] {display: none !important;}
+    div[data-testid="stStatusWidget"] {display: none !important;}
+    div[data-testid="stDecoration"] {display: none !important;}
     </style>
 """, unsafe_allow_html=True)
-
 st.title("Benito AI")
 
 cliente_groq = Groq(api_key=st.secrets["GROQ_API_KEY"].strip())
