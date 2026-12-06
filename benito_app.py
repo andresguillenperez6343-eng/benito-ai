@@ -19,7 +19,6 @@ for msg in st.session_state.mensajes:
         st.markdown(msg["content"])
         if "imagen" in msg:
             st.image(msg["imagen"])
-
 if prompt := st.chat_input("Escribe o pide una imagen a Benito..."):
     st.session_state.mensajes.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -35,7 +34,8 @@ if prompt := st.chat_input("Escribe o pide una imagen a Benito..."):
                     max_tokens=80
                 )
                 prompt_en = mejora.choices[0].message.content.strip()
-                url_img = "https://pollinations.ai" + quote(prompt_en) + f"?width=768&height=768&seed={int(time.time())}&nologo=true"
+                servidor = "https://" + "image." + "pollinations.ai" + "/prompt/"
+                url_img = servidor + quote(prompt_en) + f"?width=768&height=768&seed={int(time.time())}&nologo=true"
                 st.image(url_img)
                 st.session_state.mensajes.append({"role": "assistant", "content": "¡Listo! Aquí tienes tu imagen:", "imagen": url_img})
         else:
@@ -53,11 +53,6 @@ if prompt := st.chat_input("Escribe o pide una imagen a Benito..."):
             historial_api[-1]["content"] += contexto
 
             chat = cliente_groq.chat.completions.create(model="openai/gpt-oss-120b", messages=historial_api, temperature=0.75, max_tokens=1200)
-            respuesta = chat.choices[0].message.content
-            st.markdown(respuesta)
-            st.session_state.mensajes.append({"role": "assistant", "content": respuesta})
-
-            )
             respuesta = chat.choices[0].message.content
             st.markdown(respuesta)
             st.session_state.mensajes.append({"role": "assistant", "content": respuesta})
