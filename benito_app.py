@@ -7,8 +7,8 @@ import time
 st.set_page_config(page_title="Benito AI", page_icon="🤖", layout="centered")
 st.title("Benito AI")
 
-# Tu clave de Groq puesta por defecto
-GROQ_API_KEY = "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"
+# Lee tu clave de forma segura desde los Secrets de Streamlit
+GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
 cliente_groq = Groq(api_key=GROQ_API_KEY.strip())
 
 if "mensajes" not in st.session_state:
@@ -64,6 +64,10 @@ if prompt := st.chat_input("Escribe o pide una imagen a Benito..."):
                 messages=historial_api,
                 temperature=0.75,
                 max_tokens=1200
+            )
+            respuesta = chat.choices[0].message.content
+            st.markdown(respuesta)
+            st.session_state.mensajes.append({"role": "assistant", "content": respuesta})
             )
             respuesta = chat.choices[0].message.content
             st.markdown(respuesta)
